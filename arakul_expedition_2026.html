@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expedition Arakul 2026</title>
+<style>
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#0f172a;color:#fff;line-height:1.6}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover}
+h1{font-size:4rem;margin:0}
+h2{font-size:2rem}
+.btn{display:inline-block;margin:8px;padding:12px 22px;border-radius:999px;background:#14b8a6;color:white;text-decoration:none}
+.section{max-width:1100px;margin:auto;padding:70px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#1e293b;padding:20px;border-radius:16px}
+.timeline .card{border-left:4px solid #14b8a6}
+#countdown{font-size:1.4rem;margin-top:15px}
+footer{text-align:center;padding:30px;background:#020617}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<h1>🏔 EXPEDITION<br>ARAKUL 2026</h1>
+<p>6–8 июля 2026 • Аракульский Шихан • 7–10 друзей</p>
+<div id="countdown"></div>
+<div>
+<a class="btn" href="#">Подтвердить участие</a>
+<a class="btn" href="#">Карта</a>
+<a class="btn" href="#">Чат</a>
+</div>
+</section>
+
+<section class="section">
+<h2>О поездке</h2>
+<div class="cards">
+<div class="card"><h3>3 дня</h3><p>Приключений и отдыха</p></div>
+<div class="card"><h3>1 Шихан</h3><p>Главная вершина поездки</p></div>
+<div class="card"><h3>Озеро</h3><p>Купание и водные активности</p></div>
+<div class="card"><h3>10 друзей</h3><p>Лучший формат компании</p></div>
+</div>
+</section>
+
+<section class="section timeline">
+<h2>Программа</h2>
+<div class="cards">
+<div class="card">
+<h3>06.07 — Заезд</h3>
+<p>18:00–22:00 Заезд<br>Ужин<br>Знакомство<br>Костёр</p>
+</div>
+<div class="card">
+<h3>07.07 — Главный день</h3>
+<p>08:00 Завтрак<br>09:30 Поход на Шихан<br>15:00 Обед<br>16:00 Сапы, байдарки, катамараны<br>20:00 Шашлык<br>22:00 Костёр</p>
+</div>
+<div class="card">
+<h3>08.07 — Отъезд</h3>
+<p>09:00 Завтрак<br>10:00 Озеро и фото<br>12:00 Сбор вещей<br>14:00 Выезд</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2>Что взять</h2>
+<div class="cards">
+<div class="card">🥾 Треккинговая обувь, вода, кепка</div>
+<div class="card">🏊 Купальник, полотенце, сланцы</div>
+<div class="card">🌙 Тёплая кофта, репеллент</div>
+<div class="card">🔋 Powerbank и зарядки</div>
+</div>
+</section>
+
+<section class="section">
+<h2>Номинации экспедиции</h2>
+<div class="cards">
+<div class="card">🏆 Покоритель Шихана</div>
+<div class="card">🏆 Король сапов</div>
+<div class="card">🏆 Лучшее фото</div>
+<div class="card">🏆 Душа экспедиции</div>
+</div>
+</section>
+
+<footer>
+Expedition Arakul 2026 • Сделано для легендарных выходных
+</footer>
+
+<script>
+const target=new Date("2026-07-06T18:00:00");
+function update(){
+ const now=new Date();
+ const diff=target-now;
+ if(diff<=0){document.getElementById('countdown').innerText='Экспедиция началась!';return;}
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff%86400000/3600000);
+ const m=Math.floor(diff%3600000/60000);
+ document.getElementById('countdown').innerText=`До старта: ${d} дн. ${h} ч. ${m} мин.`;
+}
+update(); setInterval(update,60000);
+</script>
+
+</body>
+</html>
